@@ -1,0 +1,40 @@
+﻿@model List<EmployeeApp.Models.Employee>
+@{
+    ViewData["Title"] = "Manage Employees";
+}
+<h2>Manage Employees</h2>
+
+<form method="get">
+    <input type="text" name="q" placeholder="Search employees..." value="@Context.Request.Query["q"]" />
+    <button type="submit">Search</button>
+    <a asp-action="Create">Create New</a>
+</form>
+
+<table border="1" cellpadding="6">
+    <thead>
+        <tr><th>#</th><th>Name</th><th>Email</th><th>Profile</th><th>Qualification</th><th>DOB</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var e = Model[i];
+            <tr>
+                <td>@(i + 1)</td>
+                <td>@e.Name</td>
+                <td>@e.Email</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(e.ProfilePicture))
+                    {
+                        <img src="@e.ProfilePicture" width="60" />
+                    }
+                </td>
+                <td>@e.Qualification</td>
+                <td>@(e.DOB?.ToString("yyyy-MM-dd") ?? "")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@e.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@e.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

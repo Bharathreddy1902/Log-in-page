@@ -1,0 +1,53 @@
+﻿@model EmployeeApp.Models.Employee
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+<h2>Edit Employee</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+    <div>
+        <label>Name</label>
+        <input asp-for="Name" />
+    </div>
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+    </div>
+    <div>
+        <label>Gender</label>
+        <input type="radio" name="Gender" value="Male" @(Model.Gender == "Male" ? "checked" : "") /> Male
+        <input type="radio" name="Gender" value="Female" @(Model.Gender == "Female" ? "checked" : "") /> Female
+    </div>
+    <div>
+        <label>Qualification</label><br />
+        @{
+            var quals = (Model.Qualification ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);
+            bool Has(string q) => quals.Contains(q);
+        }
+        <input type="checkbox" name="qualifications" value="B.Tech" @(Has("B.Tech") ? "checked" : "") /> B.Tech
+        <input type="checkbox" name="qualifications" value="M.Tech" @(Has("M.Tech") ? "checked" : "") /> M.Tech
+        <input type="checkbox" name="qualifications" value="MBA" @(Has("MBA") ? "checked" : "") /> MBA
+    </div>
+    <div>
+        <label>DOB</label>
+        <input asp-for="DOB" type="date" />
+    </div>
+    <div>
+        <label>Current Picture</label><br />
+        @if (!string.IsNullOrEmpty(Model.ProfilePicture))
+        {
+            <img src="@Model.ProfilePicture" width="80" />
+        }
+    </div>
+    <div>
+        <label>Change Profile Picture</label>
+        <input type="file" name="ProfilePic" />
+    </div>
+    <div>
+        <label>Change Document</label>
+        <input type="file" name="Doc" />
+    </div>
+    <button type="submit">Update</button>
+</form>
+<a asp-action="Index">Back</a>
